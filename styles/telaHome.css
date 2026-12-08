@@ -7,6 +7,20 @@ body {
   display: flex;
   justify-content: space-between;
   border-bottom: 1px solid var(--borda-forte);
+  /* header fixo no topo */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 20;
+  background-color: var(--vidro);
+  backdrop-filter: blur(15px) saturate(180%);
+}
+
+/* espaco para o conteudo nao ficar embaixo do header fixo */
+main {
+  margin-top: 70px;
 }
 
 .header-div-logo {
@@ -147,4 +161,451 @@ body {
     height: 50px;
     border-radius: 999px;
     border: 1px solid var(--borda-forte);
+}
+
+/* ============================================ */
+/*            CONTEUDO DA PAGINA HOME           */
+/* ============================================ */
+
+body {
+  font-family: "Nunito Sans", sans-serif;
+  color: var(--texto-white);
+}
+
+/* TEXTOS COM CORES */
+.texto-cinza {
+  color: var(--texto-secundario);
+}
+.texto-verde {
+  color: var(--verde-receita);
+}
+.texto-vermelho {
+  color: var(--vermelho-despesa);
+}
+.link-azul {
+  color: var(--azul_claro);
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.link-azul:hover {
+  text-decoration: underline;
+}
+
+/* CARD PADRAO (caixinha escura com borda) */
+.card {
+  background-color: var(--superficie-1);
+  border: 1px solid var(--borda-fraca);
+  border-radius: 16px;
+}
+
+/* BOLINHA DOS ICONES */
+.bolinha-icone {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.bolinha-azul {
+  background-color: #4A86FA33;
+}
+.bolinha-verde {
+  background-color: #2DD4A033;
+}
+.bolinha-vermelha {
+  background-color: #FF6B7D33;
+}
+.bolinha-ciano {
+  background-color: #13D0C233;
+}
+.bolinha-titulo {
+  background-color: var(--superficie-3);
+  border: 1px solid var(--borda-fraca);
+}
+
+/* QUADRADINHO DOS ICONES (tabela e categorias) */
+.quadrado-icone {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background-color: var(--superficie-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.quadrado-ciano {
+  background-color: #13D0C233;
+}
+
+/* CARDS DE CIMA */
+.valor-card {
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+/* mini grafico de barrinhas */
+.mini-grafico {
+  height: 2.5rem;
+}
+.mini-barra {
+  width: 6px;
+  border-radius: 3px;
+}
+.barra-azul {
+  background-color: var(--azul_claro);
+}
+.barra-verde {
+  background-color: var(--verde-receita);
+}
+.barra-vermelha {
+  background-color: var(--vermelho-despesa);
+}
+.barra-ciano {
+  background-color: var(--ciano);
+}
+.altura-40 { height: 40%; }
+.altura-55 { height: 55%; }
+.altura-60 { height: 60%; }
+.altura-65 { height: 65%; }
+.altura-80 { height: 80%; }
+.altura-100 { height: 100%; }
+
+/* GRAFICO DE BARRAS (FLUXO FINANCEIRO) */
+.quadradinho {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.cor-receita {
+  background-color: var(--azul_claro);
+}
+.cor-despesa {
+  background-color: var(--ciano);
+}
+.eixo-valores {
+  height: 14rem;
+  color: var(--texto-terciario);
+  white-space: nowrap;
+}
+.area-barras {
+  height: 14rem;
+  border-bottom: 1px solid var(--borda-forte);
+}
+.coluna-mes {
+  height: 100%;
+}
+.barra-grafico {
+  width: 0.9rem;
+  border-radius: 4px 4px 0 0;
+}
+/* altura de cada barra = valor do mes dividido por R$ 20 mil */
+#receita-mai { height: 45%; }
+#despesa-mai { height: 15%; }
+#receita-jun { height: 47%; }
+#despesa-jun { height: 16%; }
+#receita-jul { height: 57%; }
+#despesa-jul { height: 20%; }
+#receita-ago { height: 54%; }
+#despesa-ago { height: 18%; }
+#receita-set { height: 52%; }
+#despesa-set { height: 17%; }
+#receita-out { height: 62%; }
+#despesa-out { height: 20%; }
+
+/* GRAFICO DE ROSCA (DESPESAS POR CATEGORIA) */
+.grafico-rosca {
+  width: 11rem;
+  height: 11rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: conic-gradient(
+    var(--cor-moradia) 0% 46%,
+    var(--cor-alimentacao) 46% 65%,
+    var(--cor-transporte) 65% 73%,
+    var(--cor-compras) 73% 80%,
+    var(--cor-outros) 80% 87%,
+    var(--cor-saude) 87% 93%,
+    var(--cor-educacao) 93% 97%,
+    var(--cor-lazer) 97% 100%
+  );
+}
+.miolo-rosca {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 999px;
+  background-color: var(--superficie-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* legenda da rosca */
+.linha-legenda {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--borda-fraca);
+}
+.bolinha-legenda {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.nome-legenda {
+  flex: 1;
+}
+.valor-legenda {
+  width: 6rem;
+  text-align: right;
+  font-weight: 700;
+}
+#legenda-moradia { background-color: var(--cor-moradia); }
+#legenda-alimentacao { background-color: var(--cor-alimentacao); }
+#legenda-transporte { background-color: var(--cor-transporte); }
+#legenda-compras { background-color: var(--cor-compras); }
+#legenda-outros { background-color: var(--cor-outros); }
+#legenda-saude { background-color: var(--cor-saude); }
+#legenda-educacao { background-color: var(--cor-educacao); }
+#legenda-lazer { background-color: var(--cor-lazer); }
+
+/* TABELA DE ULTIMAS MOVIMENTACOES */
+.tabela-movimentacoes {
+  border-collapse: collapse;
+}
+.tabela-movimentacoes th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texto-terciario);
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--borda-forte);
+}
+.tabela-movimentacoes td {
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid var(--borda-fraca);
+}
+.tabela-movimentacoes td.text-right {
+  white-space: nowrap;
+}
+.tabela-movimentacoes th.text-right {
+  text-align: right;
+}
+
+/* etiquetas das categorias */
+.etiqueta {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+#etiqueta-alimentacao {
+  background-color: #0E9F9433;
+  color: #3FD6CA;
+}
+#etiqueta-trabalho {
+  background-color: #2DD4A033;
+  color: var(--verde-receita);
+}
+#etiqueta-educacao {
+  background-color: #2E9BD633;
+  color: #6EC1F0;
+}
+#etiqueta-servicos {
+  background-color: #4A86FA33;
+  color: #8AB2FF;
+}
+#etiqueta-outros {
+  background-color: #7C869A33;
+  color: var(--texto-secundario);
+}
+#etiqueta-saude {
+  background-color: #D5518133;
+  color: #F08CB0;
+}
+
+.tipo-receita {
+  color: var(--verde-receita);
+}
+.tipo-despesa {
+  color: var(--vermelho-despesa);
+}
+
+/* ACOES RAPIDAS */
+.botao {
+  display: block;
+  text-align: center;
+  padding: 0.8rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--white_finan);
+}
+.botao-receita {
+  background-color: var(--azul_claro);
+}
+.botao-despesa {
+  background-color: var(--ciano);
+  color: var(--black_finan);
+}
+.botao:hover {
+  opacity: 0.85;
+}
+
+/* DICA DO DIA */
+.caixa-dica {
+  background-color: var(--superficie-2);
+  border: 1px solid var(--borda-fraca);
+  border-radius: 12px;
+}
+.pontinho {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--superficie-3);
+}
+.pontinho-ativo {
+  width: 20px;
+  background-color: var(--azul_claro);
+}
+
+/* CATEGORIAS EM FOCO */
+.card-foco {
+  background-color: var(--superficie-2);
+  border: 1px solid var(--borda-fraca);
+  border-radius: 12px;
+}
+.barra-fundo {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--superficie-3);
+}
+.barra-cheia {
+  height: 100%;
+  border-radius: 999px;
+}
+#foco-moradia {
+  width: 46%;
+  background-color: var(--cor-moradia);
+}
+#foco-alimentacao {
+  width: 19%;
+  background-color: var(--cor-alimentacao);
+}
+#foco-transporte {
+  width: 8%;
+  background-color: var(--cor-transporte);
+}
+#foco-cartao {
+  width: 29%;
+  background-color: var(--azul_claro);
+}
+
+/* ============================================ */
+/*                DOCK (MENU DE BAIXO)          */
+/* ============================================ */
+.dock {
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--vidro);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--borda-forte);
+  border-radius: 20px;
+  padding: 0.5rem;
+  z-index: 10;
+}
+.item-dock {
+  position: relative;
+}
+.botao-dock {
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.botao-dock img {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.botao-dock:hover {
+  background-color: var(--superficie-3);
+}
+.botao-dock-ativo {
+  background-color: #4A86FA33;
+}
+.botao-dock-mais {
+  background: linear-gradient(135deg, var(--azul_claro), var(--ciano));
+}
+.botao-dock-mais:hover {
+  background: linear-gradient(135deg, var(--azul_claro), var(--ciano));
+  opacity: 0.85;
+}
+.separador-dock {
+  width: 1px;
+  height: 1.8rem;
+  background-color: var(--borda-forte);
+}
+
+/* nome que aparece em cima do botao quando passa o mouse */
+.nome-dock {
+  display: none;
+  position: absolute;
+  bottom: 3.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--superficie-3);
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.item-dock:hover .nome-dock {
+  display: block;
+}
+
+/* submenu que aparece quando passa o mouse */
+.submenu-dock {
+  display: none;
+  position: absolute;
+  bottom: 2.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--superficie-2);
+  border: 1px solid var(--borda-forte);
+  border-radius: 12px;
+  padding: 0.4rem;
+  padding-bottom: 0.8rem;
+  min-width: 12rem;
+}
+.submenu-dock a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  color: var(--texto-white);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.submenu-dock a:hover {
+  background-color: var(--superficie-3);
+}
+.item-dock:hover .submenu-dock {
+  display: block;
 }

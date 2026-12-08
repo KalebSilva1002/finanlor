@@ -23,9 +23,24 @@ html{
 
     /*BORDAS*/
     --borda-forte:#7E9CD645;
+    --borda-fraca:#7E9CD621;
 
     /*Textos*/
     --texto-white: #FAFBFC;
     --texto-secundario: #AAB4C8;
     --texto-terciario: #7B87A0;
+
+    /* receita e despesa */
+    --verde-receita: #2DD4A0;
+    --vermelho-despesa: #FF6B7D;
+
+    /* cores das categorias */
+    --cor-moradia: #3D7BF0;
+    --cor-alimentacao: #0E9F94;
+    --cor-transporte: #C98500;
+    --cor-compras: #5E9E2E;
+    --cor-outros: #7C869A;
+    --cor-saude: #D55181;
+    --cor-educacao: #2E9BD6;
+    --cor-lazer: #8B6CF0;
 }

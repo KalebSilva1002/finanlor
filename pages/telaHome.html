@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="../styles/telaHome.css">
     <link rel="stylesheet" href="../styles/styles.css">
     <title>Finanlor - Home</title>
@@ -15,7 +17,7 @@
 
         <div class="header-div-botoes">
             <!-- botão da listinha de meses central de dados -->
-            <div class="header-select-list-div">
+            <div class="header-select-list-div hidden md:flex">
                 <svg class="icon-calendar-header" width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M5.5 4.5H18.5C19.8807 4.5 21 5.61929 21 7V19C21 20.3807 19.8807 21.5 18.5 21.5H5.5C4.11929 21.5 3 20.3807 3 19V7C3 5.61929 4.11929 4.5 5.5 4.5Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFBFC"/>
                 <path d="M16 2.5V6.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFBFC"/>
@@ -36,7 +38,7 @@
                 </div>
             </div>
             <!-- barra de pesquisa de movimentações -->
-            <div class="header-search-bar">
+            <div class="header-search-bar hidden lg:flex">
                 <svg class="icon-search-header" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M18 11C18 14.866 14.866 18 11 18C7.13401 18 4 14.866 4 11C4 7.13401 7.13401 4 11 4C14.866 4 18 7.13401 18 11Z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFBFC"/>
                 <path d="M20 20L16.5 16.5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#FAFBFC"/>
@@ -64,5 +66,466 @@
             </div>
         </div>
     </header>
+
+    <main class="px-4 md:px-8 pb-32">
+
+        <!-- titulo da pagina -->
+        <div class="titulo-pagina pt-6 mb-6">
+            <h1 class="text-3xl font-extrabold">Dashboard</h1>
+            <p class="texto-cinza mt-1">Olá, Julia! Aqui está a visão geral das suas finanças.</p>
+        </div>
+
+        <!-- cards de cima (saldo, receitas, despesas e resultado) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+            <div class="card p-5">
+                <div class="flex items-center gap-3">
+                    <div class="bolinha-icone bolinha-azul">
+                        <img class="w-5 h-5" src="../img/icons/wallet.svg" alt="">
+                    </div>
+                    <p class="texto-cinza text-sm font-semibold">Saldo atual</p>
+                </div>
+                <div class="flex items-end justify-between gap-3 mt-3">
+                    <div>
+                        <p class="valor-card">R$ 42.430,50</p>
+                        <p class="texto-cinza text-xs mt-2"><span class="texto-verde font-bold">↑ 25%</span> em relação ao fim de set</p>
+                    </div>
+                    <div class="mini-grafico flex items-end gap-1">
+                        <div class="mini-barra barra-azul altura-40"></div>
+                        <div class="mini-barra barra-azul altura-55"></div>
+                        <div class="mini-barra barra-azul altura-65"></div>
+                        <div class="mini-barra barra-azul altura-60"></div>
+                        <div class="mini-barra barra-azul altura-80"></div>
+                        <div class="mini-barra barra-azul altura-100"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-5">
+                <div class="flex items-center gap-3">
+                    <div class="bolinha-icone bolinha-verde">
+                        <img class="w-5 h-5" src="../img/icons/arrow-up.svg" alt="">
+                    </div>
+                    <p class="texto-cinza text-sm font-semibold">Receitas do mês</p>
+                </div>
+                <div class="flex items-end justify-between gap-3 mt-3">
+                    <div>
+                        <p class="valor-card">R$ 12.500,00</p>
+                        <p class="texto-cinza text-xs mt-2"><span class="texto-verde font-bold">↑ 19%</span> vs. mês anterior</p>
+                    </div>
+                    <div class="mini-grafico flex items-end gap-1">
+                        <div class="mini-barra barra-verde altura-40"></div>
+                        <div class="mini-barra barra-verde altura-55"></div>
+                        <div class="mini-barra barra-verde altura-65"></div>
+                        <div class="mini-barra barra-verde altura-60"></div>
+                        <div class="mini-barra barra-verde altura-80"></div>
+                        <div class="mini-barra barra-verde altura-100"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-5">
+                <div class="flex items-center gap-3">
+                    <div class="bolinha-icone bolinha-vermelha">
+                        <img class="w-5 h-5" src="../img/icons/arrow-down.svg" alt="">
+                    </div>
+                    <p class="texto-cinza text-sm font-semibold">Despesas do mês</p>
+                </div>
+                <div class="flex items-end justify-between gap-3 mt-3">
+                    <div>
+                        <p class="valor-card">R$ 4.079,10</p>
+                        <p class="texto-cinza text-xs mt-2"><span class="texto-vermelho font-bold">↑ 18%</span> vs. mês anterior</p>
+                    </div>
+                    <div class="mini-grafico flex items-end gap-1">
+                        <div class="mini-barra barra-vermelha altura-55"></div>
+                        <div class="mini-barra barra-vermelha altura-60"></div>
+                        <div class="mini-barra barra-vermelha altura-80"></div>
+                        <div class="mini-barra barra-vermelha altura-65"></div>
+                        <div class="mini-barra barra-vermelha altura-80"></div>
+                        <div class="mini-barra barra-vermelha altura-100"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-5">
+                <div class="flex items-center gap-3">
+                    <div class="bolinha-icone bolinha-ciano">
+                        <img class="w-5 h-5" src="../img/icons/piggy.svg" alt="">
+                    </div>
+                    <p class="texto-cinza text-sm font-semibold">Resultado de outubro</p>
+                </div>
+                <div class="flex items-end justify-between gap-3 mt-3">
+                    <div>
+                        <p class="valor-card">R$ 8.420,90</p>
+                        <p class="texto-cinza text-xs mt-2">67% das receitas ficaram com você</p>
+                    </div>
+                    <div class="mini-grafico flex items-end gap-1">
+                        <div class="mini-barra barra-ciano altura-40"></div>
+                        <div class="mini-barra barra-ciano altura-55"></div>
+                        <div class="mini-barra barra-ciano altura-65"></div>
+                        <div class="mini-barra barra-ciano altura-60"></div>
+                        <div class="mini-barra barra-ciano altura-80"></div>
+                        <div class="mini-barra barra-ciano altura-100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- graficos -->
+        <div class="grid grid-cols-1 xl:grid-cols-5 gap-5 mt-5">
+
+            <!-- grafico de barras (fluxo financeiro) -->
+            <div class="card xl:col-span-3 p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bolinha-icone bolinha-titulo">
+                            <img class="w-5 h-5" src="../img/icons/bar-chart.svg" alt="">
+                        </div>
+                        <div>
+                            <p class="font-bold">Fluxo financeiro</p>
+                            <p class="texto-cinza text-sm">Receitas × despesas nos últimos 6 meses</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 text-sm">
+                        <p class="texto-cinza"><span class="quadradinho cor-receita"></span> Receitas</p>
+                        <p class="texto-cinza"><span class="quadradinho cor-despesa"></span> Despesas</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 mt-6">
+                    <!-- valores do lado esquerdo -->
+                    <div class="eixo-valores flex flex-col justify-between text-xs">
+                        <p>R$ 20 mil</p>
+                        <p>R$ 15 mil</p>
+                        <p>R$ 10 mil</p>
+                        <p>R$ 5 mil</p>
+                        <p>R$ 0</p>
+                    </div>
+                    <!-- barras -->
+                    <div class="w-full">
+                        <div class="area-barras flex items-end justify-around">
+                            <div class="coluna-mes flex items-end gap-1">
+                                <div class="barra-grafico cor-receita" id="receita-mai"></div>
+                                <div class="barra-grafico cor-despesa" id="despesa-mai"></div>
+                            </div>
+                            <div class="coluna-mes flex items-end gap-1">
+                                <div class="barra-grafico cor-receita" id="receita-jun"></div>
+                                <div class="barra-grafico cor-despesa" id="despesa-jun"></div>
+                            </div>
+                            <div class="coluna-mes flex items-end gap-1">
+                                <div class="barra-grafico cor-receita" id="receita-jul"></div>
+                                <div class="barra-grafico cor-despesa" id="despesa-jul"></div>
+                            </div>
+                            <div class="coluna-mes flex items-end gap-1">
+                                <div class="barra-grafico cor-receita" id="receita-ago"></div>
+                                <div class="barra-grafico cor-despesa" id="despesa-ago"></div>
+                            </div>
+                            <div class="coluna-mes flex items-end gap-1">
+                                <div class="barra-grafico cor-receita" id="receita-set"></div>
+                                <div class="barra-grafico cor-despesa" id="despesa-set"></div>
+                            </div>
+                            <div class="coluna-mes flex items-end gap-1">
+                                <div class="barra-grafico cor-receita" id="receita-out"></div>
+                                <div class="barra-grafico cor-despesa" id="despesa-out"></div>
+                            </div>
+                        </div>
+                        <!-- meses embaixo (no celular aparece so o mes, sem o ano) -->
+                        <div class="flex justify-around texto-cinza text-xs mt-2">
+                            <p>Mai<span class="hidden sm:inline"> 2026</span></p>
+                            <p>Jun<span class="hidden sm:inline"> 2026</span></p>
+                            <p>Jul<span class="hidden sm:inline"> 2026</span></p>
+                            <p>Ago<span class="hidden sm:inline"> 2026</span></p>
+                            <p>Set<span class="hidden sm:inline"> 2026</span></p>
+                            <p>Out<span class="hidden sm:inline"> 2026</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- grafico de rosca (despesas por categoria) -->
+            <div class="card xl:col-span-2 p-5">
+                <div class="flex items-center gap-3">
+                    <div class="bolinha-icone bolinha-titulo">
+                        <img class="w-5 h-5" src="../img/icons/pie-chart.svg" alt="">
+                    </div>
+                    <div>
+                        <p class="font-bold">Despesas por categoria</p>
+                        <p class="texto-cinza text-sm">Distribuição das suas despesas em outubro 2026</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center gap-6 mt-6">
+                    <div class="grafico-rosca">
+                        <div class="miolo-rosca">
+                            <p class="font-extrabold">R$ 4.079,10</p>
+                            <p class="texto-cinza text-xs">Total</p>
+                        </div>
+                    </div>
+
+                    <div class="w-full text-sm">
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-moradia"></span><p class="nome-legenda">Moradia</p><p class="texto-cinza">46%</p><p class="valor-legenda">R$ 1.880,00</p></div>
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-alimentacao"></span><p class="nome-legenda">Alimentação</p><p class="texto-cinza">19%</p><p class="valor-legenda">R$ 792,00</p></div>
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-transporte"></span><p class="nome-legenda">Transporte</p><p class="texto-cinza">8%</p><p class="valor-legenda">R$ 333,50</p></div>
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-compras"></span><p class="nome-legenda">Compras</p><p class="texto-cinza">7%</p><p class="valor-legenda">R$ 289,90</p></div>
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-outros"></span><p class="nome-legenda">Outros</p><p class="texto-cinza">7%</p><p class="valor-legenda">R$ 276,90</p></div>
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-saude"></span><p class="nome-legenda">Saúde</p><p class="texto-cinza">6%</p><p class="valor-legenda">R$ 231,10</p></div>
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-educacao"></span><p class="nome-legenda">Educação</p><p class="texto-cinza">4%</p><p class="valor-legenda">R$ 149,90</p></div>
+                        <div class="linha-legenda"><span class="bolinha-legenda" id="legenda-lazer"></span><p class="nome-legenda">Lazer</p><p class="texto-cinza">3%</p><p class="valor-legenda">R$ 125,80</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ultimas movimentacoes + acoes rapidas + dica -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-5 mt-5">
+
+            <!-- tabela de ultimas movimentacoes -->
+            <div class="card xl:col-span-2 p-5">
+                <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="bolinha-icone bolinha-titulo">
+                            <img class="w-5 h-5" src="../img/icons/list.svg" alt="">
+                        </div>
+                        <div>
+                            <p class="font-bold">Últimas movimentações</p>
+                            <p class="texto-cinza text-sm">Suas transações mais recentes</p>
+                        </div>
+                    </div>
+                    <a class="link-azul text-sm" href="#">Ver todas →</a>
+                </div>
+
+                <!-- no celular algumas colunas ficam escondidas -->
+                <table class="tabela-movimentacoes w-full text-sm mt-5">
+                    <tr class="cabecalho-tabela">
+                        <th>Descrição</th>
+                        <th class="hidden sm:table-cell">Categoria</th>
+                        <th class="hidden md:table-cell">Data</th>
+                        <th class="hidden md:table-cell">Tipo</th>
+                        <th class="text-right">Valor</th>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/shopping-cart.svg" alt=""></div>
+                                <p class="font-semibold">Supermercado Extra</p>
+                            </div>
+                        </td>
+                        <td class="hidden sm:table-cell"><span class="etiqueta" id="etiqueta-alimentacao">Alimentação</span></td>
+                        <td class="texto-cinza hidden md:table-cell">25 out 2026</td>
+                        <td class="hidden md:table-cell"><span class="tipo-despesa">Despesa</span></td>
+                        <td class="texto-vermelho font-bold text-right">-R$ 245,90</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/briefcase.svg" alt=""></div>
+                                <p class="font-semibold">Salário</p>
+                            </div>
+                        </td>
+                        <td class="hidden sm:table-cell"><span class="etiqueta" id="etiqueta-trabalho">Trabalho</span></td>
+                        <td class="texto-cinza hidden md:table-cell">25 out 2026</td>
+                        <td class="hidden md:table-cell"><span class="tipo-receita">Receita</span></td>
+                        <td class="texto-verde font-bold text-right">+R$ 7.000,00</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/graduation.svg" alt=""></div>
+                                <p class="font-semibold">Curso de Excel online</p>
+                            </div>
+                        </td>
+                        <td class="hidden sm:table-cell"><span class="etiqueta" id="etiqueta-educacao">Educação</span></td>
+                        <td class="texto-cinza hidden md:table-cell">24 out 2026</td>
+                        <td class="hidden md:table-cell"><span class="tipo-despesa">Despesa</span></td>
+                        <td class="texto-vermelho font-bold text-right">-R$ 149,90</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/laptop.svg" alt=""></div>
+                                <p class="font-semibold">Freelance - App</p>
+                            </div>
+                        </td>
+                        <td class="hidden sm:table-cell"><span class="etiqueta" id="etiqueta-servicos">Serviços</span></td>
+                        <td class="texto-cinza hidden md:table-cell">24 out 2026</td>
+                        <td class="hidden md:table-cell"><span class="tipo-receita">Receita</span></td>
+                        <td class="texto-verde font-bold text-right">+R$ 500,00</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/wrench.svg" alt=""></div>
+                                <p class="font-semibold">Manutenção do notebook</p>
+                            </div>
+                        </td>
+                        <td class="hidden sm:table-cell"><span class="etiqueta" id="etiqueta-outros">Outros</span></td>
+                        <td class="texto-cinza hidden md:table-cell">23 out 2026</td>
+                        <td class="hidden md:table-cell"><span class="tipo-despesa">Despesa</span></td>
+                        <td class="texto-vermelho font-bold text-right">-R$ 96,90</td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="flex items-center gap-3">
+                                <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/pill.svg" alt=""></div>
+                                <p class="font-semibold">Farmácia Drogasil</p>
+                            </div>
+                        </td>
+                        <td class="hidden sm:table-cell"><span class="etiqueta" id="etiqueta-saude">Saúde</span></td>
+                        <td class="texto-cinza hidden md:table-cell">22 out 2026</td>
+                        <td class="hidden md:table-cell"><span class="tipo-despesa">Despesa</span></td>
+                        <td class="texto-vermelho font-bold text-right">-R$ 131,20</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- coluna da direita -->
+            <div class="flex flex-col gap-5">
+
+                <!-- acoes rapidas -->
+                <div class="card p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="bolinha-icone bolinha-titulo">
+                            <img class="w-5 h-5" src="../img/icons/zap.svg" alt="">
+                        </div>
+                        <div>
+                            <p class="font-bold">Ações rápidas</p>
+                            <p class="texto-cinza text-sm">Adicione uma nova movimentação</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+                        <a class="botao botao-receita" href="#">+ Adicionar receita</a>
+                        <a class="botao botao-despesa" href="#">+ Adicionar despesa</a>
+                    </div>
+                </div>
+
+                <!-- dica do dia -->
+                <div class="card p-5">
+                    <div class="flex items-center gap-3">
+                        <div class="bolinha-icone bolinha-titulo">
+                            <img class="w-5 h-5" src="../img/icons/lightbulb.svg" alt="">
+                        </div>
+                        <p class="font-bold">Dica de hoje</p>
+                    </div>
+                    <div class="caixa-dica flex gap-3 p-4 mt-4">
+                        <div class="quadrado-icone quadrado-ciano"><img class="w-4 h-4" src="../img/icons/trending-up.svg" alt=""></div>
+                        <div>
+                            <p class="font-bold text-sm">Revise seus gastos recorrentes</p>
+                            <p class="texto-cinza text-sm mt-1">Assinaturas esquecidas somam rápido. Cancele o que você não usa e direcione a diferença para a sua reserva.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <div class="pontinho pontinho-ativo"></div>
+                        <div class="pontinho"></div>
+                        <div class="pontinho"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- categorias em foco -->
+        <div class="card p-5 mt-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="bolinha-icone bolinha-titulo">
+                        <img class="w-5 h-5" src="../img/icons/target.svg" alt="">
+                    </div>
+                    <div>
+                        <p class="font-bold">Categorias em foco</p>
+                        <p class="texto-cinza text-sm">Com base no seu objetivo: economizar mais no fim do mês</p>
+                    </div>
+                </div>
+                <a class="link-azul text-sm" href="#">Personalizar →</a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-5">
+                <div class="card-foco p-4">
+                    <div class="flex items-center gap-2">
+                        <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/home.svg" alt=""></div>
+                        <p class="text-sm font-semibold">Moradia</p>
+                    </div>
+                    <p class="text-xl font-extrabold mt-3">R$ 1.880,00</p>
+                    <div class="barra-fundo mt-2"><div class="barra-cheia" id="foco-moradia"></div></div>
+                    <div class="flex justify-between text-xs mt-2">
+                        <p class="texto-cinza">46% das despesas</p>
+                        <p class="texto-vermelho font-bold">↑ 1%</p>
+                    </div>
+                </div>
+                <div class="card-foco p-4">
+                    <div class="flex items-center gap-2">
+                        <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/utensils.svg" alt=""></div>
+                        <p class="text-sm font-semibold">Alimentação</p>
+                    </div>
+                    <p class="text-xl font-extrabold mt-3">R$ 792,00</p>
+                    <div class="barra-fundo mt-2"><div class="barra-cheia" id="foco-alimentacao"></div></div>
+                    <div class="flex justify-between text-xs mt-2">
+                        <p class="texto-cinza">19% das despesas</p>
+                        <p class="texto-vermelho font-bold">↑ 79%</p>
+                    </div>
+                </div>
+                <div class="card-foco p-4">
+                    <div class="flex items-center gap-2">
+                        <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/car.svg" alt=""></div>
+                        <p class="text-sm font-semibold">Transporte</p>
+                    </div>
+                    <p class="text-xl font-extrabold mt-3">R$ 333,50</p>
+                    <div class="barra-fundo mt-2"><div class="barra-cheia" id="foco-transporte"></div></div>
+                    <div class="flex justify-between text-xs mt-2">
+                        <p class="texto-cinza">8% das despesas</p>
+                        <p class="texto-vermelho font-bold">↑ 21%</p>
+                    </div>
+                </div>
+                <div class="card-foco p-4">
+                    <div class="flex items-center gap-2">
+                        <div class="quadrado-icone"><img class="w-4 h-4" src="../img/icons/credit-card.svg" alt=""></div>
+                        <p class="text-sm font-semibold">Cartão de crédito</p>
+                    </div>
+                    <p class="text-xl font-extrabold mt-3">R$ 1.181,20</p>
+                    <div class="barra-fundo mt-2"><div class="barra-cheia" id="foco-cartao"></div></div>
+                    <div class="flex justify-between text-xs mt-2">
+                        <p class="texto-cinza">29% das despesas (no cartão)</p>
+                        <p class="texto-vermelho font-bold">↑ 41%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- dock (menu de baixo) -->
+    <div class="dock flex items-center gap-1 md:gap-2">
+        <div class="item-dock">
+            <a class="botao-dock botao-dock-ativo" href="telaHome.html"><img src="../img/icons/home.svg" alt="Dashboard"></a>
+            <p class="nome-dock">Dashboard</p>
+        </div>
+        <div class="item-dock">
+            <a class="botao-dock" href="#"><img src="../img/icons/repeat.svg" alt="Movimentações"></a>
+            <!-- submenu que aparece quando passa o mouse -->
+            <div class="submenu-dock">
+                <a href="#">Receitas</a>
+                <a href="#">Despesas</a>
+                <a href="#">Todas as movimentações</a>
+            </div>
+        </div>
+        <div class="separador-dock"></div>
+        <div class="item-dock">
+            <a class="botao-dock botao-dock-mais" href="#"><img src="../img/icons/plus.svg" alt="Nova movimentação"></a>
+            <div class="submenu-dock">
+                <a href="#">Nova receita</a>
+                <a href="#">Nova despesa</a>
+            </div>
+        </div>
+        <div class="separador-dock"></div>
+        <div class="item-dock">
+            <a class="botao-dock" href="#"><img src="../img/icons/wallet.svg" alt="Saldo"></a>
+            <p class="nome-dock">Saldo</p>
+        </div>
+        <div class="item-dock">
+            <a class="botao-dock" href="#"><img src="../img/icons/bar-chart.svg" alt="Relatórios"></a>
+            <p class="nome-dock">Relatórios</p>
+        </div>
+        <div class="item-dock">
+            <a class="botao-dock" href="#"><img src="../img/icons/settings.svg" alt="Configurações"></a>
+            <p class="nome-dock">Configurações</p>
+        </div>
+    </div>
 </body>
 </html>
